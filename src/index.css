@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 215 40% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 40% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 40% 14%;
+
+    --primary: 258 60% 34%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 208 55% 94%;
+    --secondary-foreground: 215 40% 14%;
+
+    --muted: 210 36% 95%;
+    --muted-foreground: 214 19% 40%;
+
+    --accent: 39 88% 92%;
+    --accent-foreground: 215 40% 14%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 258 60% 34%;
+    --surface: 0 0% 100%;
+    --surface-foreground: 215 40% 14%;
+    --primary-soft: 258 60% 95%;
+    --shadow-soft: 258 20% 14% / 0.05;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Font Scale — Major Third (1.25) @ 16px base */
+    --text-xs:   0.64rem;    /* 10.24px — captions, labels */
+    --text-sm:   0.8rem;     /* 12.80px — meta, footnotes */
+    --text-base: 1rem;       /* 16.00px — body text */
+    --text-md:   1.25rem;    /* 20.00px — lead paragraph */
+    --text-lg:   1.563rem;   /* 25.00px — H4 / card titles */
+    --text-xl:   1.953rem;   /* 31.25px — H3 / section heads */
+    --text-2xl:  2.441rem;   /* 39.06px — H2 / page titles */
+    --text-3xl:  3.052rem;   /* 48.83px — H1 / hero heading */
+    --text-4xl:  3.815rem;   /* 61.04px — display / XL hero */
+
+    /* Line Heights */
+    --leading-tight:  1.15;  /* headings */
+    --leading-snug:   1.35;  /* subheadings */
+    --leading-normal: 1.6;   /* body text */
+    --leading-loose:  1.8;   /* captions, small text */
+
+    /* Letter Spacing */
+    --tracking-tight:  -0.02em;  /* large headings */
+    --tracking-normal:  0em;     /* body */
+    --tracking-wide:    0.08em;  /* labels, caps */
+  }
+
+  .dark {
+    --background: 218 47% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 37% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 37% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 205 100% 66%;
+    --primary-foreground: 218 47% 8%;
+
+    --secondary: 216 26% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 216 26% 18%;
+    --muted-foreground: 214 15% 70%;
+
+    --accent: 215 32% 20%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 216 24% 22%;
+    --input: 216 24% 22%;
+    --ring: 205 100% 66%;
+    --surface: 218 36% 10%;
+    --surface-foreground: 210 40% 98%;
+    --primary-soft: 216 26% 18%;
+    --shadow-soft: 0 0% 0% / 0.35;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", sans-serif;
+    background-image: radial-gradient(circle at top left, hsl(var(--primary-soft)) 0%, transparent 30%);
+  }
+
+  h1 { font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-family: "Inter", sans-serif; }
+  h2 { font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-family: "Inter", sans-serif; }
+  h3 { font-size: var(--text-xl);  line-height: var(--leading-snug); font-family: "Inter", sans-serif; }
+  h4 { font-size: var(--text-lg);  line-height: var(--leading-snug); font-family: "Inter", sans-serif; }
+  p  { font-size: var(--text-base); line-height: var(--leading-normal); }
+  small, label { font-size: var(--text-sm); line-height: var(--leading-loose); letter-spacing: var(--tracking-wide); }
+
+  /* Accessibility: Ensure clear focus states for interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+}

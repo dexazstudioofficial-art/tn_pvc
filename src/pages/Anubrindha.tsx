@@ -1,0 +1,60 @@
+import { ExternalLink } from "lucide-react";
+
+import { Seo } from "@/components/seo/Seo";
+import { PageHero } from "@/components/site/PageHero";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
+import { founders, seoByPath } from "@/data/siteData";
+
+const founder = founders.find((item) => item.slug === "anubrindha")!;
+
+const Anubrindha = () => {
+  const seo = seoByPath["/anubrindha"];
+
+  return (
+    <SiteLayout>
+      <Seo {...seo} path="/anubrindha" image={founder.image} />
+      <PageHero
+        eyebrow="Managing director"
+        title="Anubrindha"
+        description={founder.intro}
+        aside={<img src={founder.image} alt={founder.name} className="aspect-[4/4.2] w-full rounded-lg border border-border/70 object-cover shadow-soft" loading="eager" />}
+      />
+
+      <section className="py-16">
+        <div className="container grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="space-y-4 rounded-lg border border-border/70 bg-card p-6 shadow-soft">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Operations profile</p>
+            <h2 className="font-display text-3xl">{founder.role}</h2>
+            <div className="space-y-3 text-sm leading-7 text-muted-foreground">
+              {founder.highlights.map((highlight) => (
+                <p key={highlight} className="border-l-2 border-primary pl-4">
+                  {highlight}
+                </p>
+              ))}
+            </div>
+            <div className="pt-4">
+              <Button asChild variant="outline">
+                <a href={founder.link} target="_blank" rel="noreferrer">
+                  Visit TN-PVC reference
+                  <ExternalLink className="size-4" />
+                </a>
+              </Button>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-border/70 bg-surface p-6 shadow-soft">
+            <h2 className="font-display text-3xl">Life story & leadership path</h2>
+            <div className="mt-6 space-y-5 text-sm leading-8 text-muted-foreground">
+              {founder.story.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </SiteLayout>
+  );
+};
+
+export default Anubrindha;
